@@ -1,8 +1,11 @@
+using CharMod.CharModCode.CardKeywords;
 using CharMod.CharModCode.Cards;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Models.Monsters;
+using STS2RitsuLib.Content;
+using STS2RitsuLib.Keywords;
 using TestTheSpire;
 using Xunit;
 using TemplateCharacter = global::CharMod.CharModCode.Character.CharMod;
@@ -43,6 +46,8 @@ public sealed class CharacterSmokeTests : CombatTestSuite
         var hpBefore = enemy.CurrentHp;
         var strike = await AddToHand<SampleEnhanceStrike>();
 
+        Assert.True(ModKeywordRegistry.TryGetId(CharModKeywords.Enhance, out var keywordId));
+        Assert.Equal(ModContentRegistry.GetQualifiedKeywordId(TemplateCharacter.CharacterId, "ENHANCE"), keywordId);
         await PlayerCmd.SetEnergy(3, Player);
         await WaitForIdle();
         await Play(strike, enemy);

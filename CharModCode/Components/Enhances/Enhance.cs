@@ -68,10 +68,10 @@ public sealed partial class Enhance : CardComponent
 
     private string ResolveContentLocKey()
     {
-        if (TextName.Contains('.') || TextName.StartsWith("CHARMOD-", StringComparison.Ordinal))
+        if (TextName.Contains('.'))
             return TextName;
 
-        return Card == null ? TextName : $"{StringHelper.SnakeCase(Card.GetType().Name)}.{TextName}";
+        return Card == null ? TextName : $"{Card.Id.Entry}.{TextName}";
     }
 
     private void Refresh()

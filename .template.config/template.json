@@ -29,7 +29,7 @@
                         "**/mod-deps/**",
                         "TestResults/**",
                         "coverage/**",
-                        "local/**",
+                        "local/*/**",
                         "LocalSettings.props",
                         "Properties/**",
                         "README.md",
@@ -40,7 +40,39 @@
             ]
         }
     ],
+    "forms": {
+        "modelWordBoundary": {
+            "identifier": "replace",
+            "pattern": "(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])",
+            "replacement": "_"
+        },
+        "modelId": {
+            "identifier": "chain",
+            "steps": [
+                "normalizeSeparators",
+                "modelWordBoundary",
+                "trimUnderscores",
+                "upperCaseInvariant"
+            ]
+        },
+        "normalizeSeparators": {
+            "identifier": "replace",
+            "pattern": "[^A-Za-z0-9]+",
+            "replacement": "_"
+        },
+        "trimUnderscores": {
+            "identifier": "replace",
+            "pattern": "^_+|_+$",
+            "replacement": ""
+        }
+    },
     "symbols": {
+        "ModelId": {
+            "type": "derived",
+            "valueSource": "name",
+            "valueTransform": "modelId",
+            "replaces": "CHAR_MOD"
+        },
         "ModAuthor":{
             "type": "parameter",
             "dataType": "string",

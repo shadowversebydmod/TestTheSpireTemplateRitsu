@@ -1,8 +1,6 @@
-﻿using System;
-using CharMod.CharModCode.Extensions;
+﻿using CharMod.CharModCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using STS2RitsuLib.Scaffolding.Content;
-using CharModCharacter = CharMod.CharModCode.Character.CharMod;
 
 namespace CharMod.CharModCode.Powers;
 
@@ -14,17 +12,7 @@ namespace CharMod.CharModCode.Powers;
 /// </summary>
 public abstract class CharModPower : ModPowerTemplate
 {
-    private string ImageStem
-    {
-        get
-        {
-            var prefix = $"{CharModCharacter.CharacterId}-";
-            var entry = Id.Entry;
-            if (entry.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-                entry = entry[prefix.Length..];
-            return entry.ToLowerInvariant();
-        }
-    }
+    private string ImageStem => GetType().Name.ToLowerInvariant();
 
     //Loads from CharMod/images/powers/your_power.png
     public override string CustomIconPath => $"{ImageStem}.png".PowerImagePath();

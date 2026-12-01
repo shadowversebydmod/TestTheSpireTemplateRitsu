@@ -1,7 +1,5 @@
-﻿using System;
-using CharMod.CharModCode.Extensions;
+﻿using CharMod.CharModCode.Extensions;
 using STS2RitsuLib.Scaffolding.Content;
-using CharModCharacter = CharMod.CharModCode.Character.CharMod;
 
 namespace CharMod.CharModCode.Relics;
 
@@ -16,17 +14,7 @@ namespace CharMod.CharModCode.Relics;
 /// </summary>
 public abstract class CharModRelic : ModRelicTemplate
 {
-    private string ImageStem
-    {
-        get
-        {
-            var prefix = $"{CharModCharacter.CharacterId}-";
-            var entry = Id.Entry;
-            if (entry.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-                entry = entry[prefix.Length..];
-            return entry.ToLowerInvariant();
-        }
-    }
+    private string ImageStem => GetType().Name.ToLowerInvariant();
 
     public override string CustomIconPath => $"{ImageStem}.png".RelicImagePath();
     public override string CustomIconOutlinePath => $"{ImageStem}_outline.png".RelicImagePath();

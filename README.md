@@ -4,6 +4,10 @@ English: [README.en.md](README.en.md)
 
 TestTheSpireTemplateRitsu 是一个 Slay the Spire 2 角色 mod 模板。它把 Godot mod 项目、C# 代码、RitsuLib、MinionLib、TestTheSpire 测试项目、本地 API 参考目录和 skill 都整合到了同一个仓库中。开发者可以直接开始角色设计和卡牌设计，AI 也能沿着仓库里的源码、测试和 skill 说明进入具体开发工作。
 
+模板适配 STS2 0.114.0，使用 TestTheSpire 0.1.8、RitsuLib 0.6.16 和 MinionLib 0.7.1。
+
+
+默认构建部署 DLL 供无界面测试使用。要在游戏中使用导出的本地化和美术资源，请在 mod 清单中将 `has_pck` 设为 `true`，把 Godot 导出的 PCK 与 DLL 放在同一目录。
 
 ## 解决的问题
 
@@ -25,6 +29,7 @@ STS2 mod 开发经常卡在人工测试和相关资源获取上。开发者给 A
 ```bash
 cd TestTheSpireTemplateRitsu
 
+git submodule update --init --recursive
 dotnet new install .
 dotnet new testthespire-sts2-character-ritsu \
   -n MyFirstMod \
@@ -32,11 +37,14 @@ dotnet new testthespire-sts2-character-ritsu \
   --ModAuthor "Your Name"
 ```
 
-进入新项目后初始化 submodule。`local/RitsuLib`、`local/MinionLib` 和 `bundled_skills` 都通过 `.gitmodules` 取得。`dotnet new` 输出里已经带有 `.agents/skills`，初始化 submodule 后也能看到 skill 的上游来源：
+在生成的项目中，用模板仓库记录的提交初始化 API 源码和配套技能。
 
 ```bash
 cd ../MyFirstMod
 git init
+git add .gitmodules
+git -C ../TestTheSpireTemplateRitsu ls-files --stage -- bundled_skills local/RitsuLib local/MinionLib | git update-index --index-info
+git submodule update --init --dissociate --reference ../TestTheSpireTemplateRitsu/bundled_skills -- bundled_skills
 git submodule update --init --recursive
 ```
 

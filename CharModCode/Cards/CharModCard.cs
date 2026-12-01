@@ -1,25 +1,13 @@
-﻿using System;
-using CharMod.RitsuAdapters;
+﻿using CharMod.RitsuAdapters;
 using CharMod.CharModCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using CharModCharacter = CharMod.CharModCode.Character.CharMod;
 
 namespace CharMod.CharModCode.Cards;
 
 public abstract class CharModCard(int cost, CardType type, CardRarity rarity, TargetType target) :
     ModComponentsCardTemplate(cost, type, rarity, target)
 {
-    private string ImageStem
-    {
-        get
-        {
-            var prefix = $"{CharModCharacter.CharacterId}-";
-            var entry = Id.Entry;
-            if (entry.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-                entry = entry[prefix.Length..];
-            return entry.ToLowerInvariant();
-        }
-    }
+    private string ImageStem => GetType().Name.ToLowerInvariant();
 
     //Image size:
     //Normal art: 1000x760 (Using 500x380 should also work, it will simply be scaled.)

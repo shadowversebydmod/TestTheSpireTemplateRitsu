@@ -1,6 +1,6 @@
 {
   "CharMod.Enhance.prefix": "{IsActive:[gold]|[blue]}Enhance {Cost}: {CapturedDescription}{IsActive:[/gold]|[/blue]}",
-  "SAMPLE_ENHANCE_STRIKE.title": "Sample Enhance Strike",
-  "SAMPLE_ENHANCE_STRIKE.description": "Deal {Damage:diff()} damage.\n{CompPre}",
-  "SAMPLE_ENHANCE_STRIKE.enhance3": "Deal {Damage:diff()} additional damage."
+  "CHAR_MOD_CARD_SAMPLE_ENHANCE_STRIKE.title": "Sample Enhance Strike",
+  "CHAR_MOD_CARD_SAMPLE_ENHANCE_STRIKE.description": "Deal {Damage:diff()} damage.\n{CompPre}",
+  "CHAR_MOD_CARD_SAMPLE_ENHANCE_STRIKE.enhance3": "Deal {Damage:diff()} additional damage."
 }

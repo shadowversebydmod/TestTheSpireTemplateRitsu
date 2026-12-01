@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
         <AssemblyName>CharMod_tests</AssemblyName>
         <RootNamespace>CharMod.Tests</RootNamespace>
-        <RestoreSources>$(MSBuildProjectDirectory)/../../TestTheSpire/artifacts/packages;https://api.nuget.org/v3/index.json;$(RestoreSources)</RestoreSources>
+        <RestoreAdditionalProjectSources Condition="Exists('$(MSBuildProjectDirectory)/../../TestTheSpire/artifacts/packages')">$(RestoreAdditionalProjectSources);$(MSBuildProjectDirectory)/../../TestTheSpire/artifacts/packages</RestoreAdditionalProjectSources>
         <Sts2MainModId>CharMod</Sts2MainModId>
         <Sts2RequiredModIds>STS2-RitsuLib;MinionLib</Sts2RequiredModIds>
         <Sts2DisableOtherMods>true</Sts2DisableOtherMods>
@@ -20,9 +20,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="STS2.RitsuLib" Version="0.5.10" />
-        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.6.2" />
-        <PackageReference Include="TestTheSpire" Version="0.1.7" />
+        <PackageReference Include="STS2.RitsuLib" Version="0.6.16" />
+        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.7.1" />
+        <PackageReference Include="TestTheSpire" Version="0.1.8" />
     </ItemGroup>
 
     <ItemGroup>
